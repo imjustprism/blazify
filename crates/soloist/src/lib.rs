@@ -23,6 +23,20 @@ pub const PROGRAM_NAME: &str = if cfg!(windows) {
     "soloist"
 };
 
+/// Where Spotify publishes the Soloist build for this system, `None` where it
+/// publishes none. Windows builds are zip archives, the others tar.gz.
+pub const ARCHIVE_URL: Option<&str> = if cfg!(all(windows, target_arch = "x86_64")) {
+    Some("https://soloist-builds.spotifycdn.com/soloist_release_windows_x86_64.zip")
+} else if cfg!(all(target_os = "linux", target_arch = "x86_64")) {
+    Some("https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz")
+} else if cfg!(all(target_os = "linux", target_arch = "aarch64")) {
+    Some("https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz")
+} else if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
+    Some("https://soloist-builds.spotifycdn.com/soloist_release_osx_arm64.tar.gz")
+} else {
+    None
+};
+
 /// Longest API key accepted, in bytes.
 const MAX_API_KEY_LEN_BYTES: usize = 512;
 
@@ -42,8 +56,17 @@ pub enum SoloistError {
     #[error("cannot start soloist: {0}")]
     Spawn(std::io::Error),
     /// The release archive is not a zip file or holds no executable.
+    #[cfg(windows)]
     #[error("the soloist archive cannot be read: {0}")]
     Archive(zip::result::ZipError),
+    /// The release archive is not a tar.gz file.
+    #[cfg(not(windows))]
+    #[error("the soloist archive cannot be read: {0}")]
+    Archive(std::io::Error),
+    /// The release archive holds no executable.
+    #[cfg(not(windows))]
+    #[error("the soloist archive holds no {PROGRAM_NAME}")]
+    MissingProgram,
     /// The executable in the archive is larger than blazify accepts.
     #[error("the soloist executable in the archive is {len_bytes} bytes, too large")]
     ProgramTooLarge {

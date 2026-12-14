@@ -56,22 +56,28 @@ pub(crate) struct SoloistSetup {
     home: PathBuf,
     /// The listener's API key.
     api_key: ApiKey,
+    /// Where Spotify publishes the Soloist build for this system.
+    archive_url: &'static str,
 }
 
 impl SoloistSetup {
-    /// Returns the setup for `home` when the keychain holds a usable API
-    /// key, else `None`.
+    /// Returns the setup for `home` when Spotify publishes Soloist for this
+    /// system and the keychain holds a usable API key, else `None`.
     ///
     /// # Errors
     ///
     /// Fails when the keychain cannot be read.
     pub(crate) fn find(home: &Path) -> Result<Option<Self>, WebError> {
+        let Some(archive_url) = blazify_soloist::ARCHIVE_URL else {
+            return Ok(None);
+        };
         let stored = credentials::load_soloist_api_key()?;
         Ok(stored
             .and_then(|text| ApiKey::parse(&text).ok())
             .map(|api_key| Self {
                 home: home.to_owned(),
                 api_key,
+                archive_url,
             }))
     }
 }
@@ -402,17 +408,17 @@ impl PlayerWorker {
         self.answer_token()
     }
 
-    /// Downloads the current Soloist build from Spotify and puts it in `home`.
-    fn install_soloist(&self, home: &Path) -> Result<(), SoloistStartError> {
-        let archive = self.client.soloist_archive()?;
-        Ok(blazify_soloist::unpack(&archive, home)?)
+    /// Downloads the current Soloist build from Spotify and puts it in its folder.
+    fn install_soloist(&self, setup: &SoloistSetup) -> Result<(), SoloistStartError> {
+        let archive = self.client.soloist_archive(setup.archive_url)?;
+        Ok(blazify_soloist::unpack(&archive, &setup.home)?)
     }
 
     /// Starts Soloist, installing it first when it is missing and installing
     /// the current build when the installed one has expired.
     fn launch_soloist(&self, setup: &SoloistSetup) -> Result<Soloist, SoloistStartError> {
         if !setup.home.join(PROGRAM_NAME).is_file() {
-            self.install_soloist(&setup.home)?;
+            self.install_soloist(setup)?;
         }
         let start = || {
             let inbox = self.inbox.clone();
@@ -424,7 +430,7 @@ impl PlayerWorker {
         };
         match start() {
             Err(SoloistError::Expired) => {
-                self.install_soloist(&setup.home)?;
+                self.install_soloist(setup)?;
                 Ok(start()?)
             }
             started => Ok(started?),

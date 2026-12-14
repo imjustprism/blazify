@@ -40,15 +40,9 @@ const REQUEST_TIMEOUT: Duration = Duration::from_secs(20);
 /// How long the Soloist download may take. It is about 10 MB, which takes
 /// longer than [`REQUEST_TIMEOUT`] on a slow link.
 const SOLOIST_DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(300);
-/// Where Spotify publishes the Soloist build for this system.
-#[cfg(all(windows, target_arch = "x86_64"))]
-const SOLOIST_ARCHIVE_URL: &str =
-    "https://soloist-builds.spotifycdn.com/soloist_release_windows_x86_64.zip";
 /// What the Soloist download host is called in errors.
-#[cfg(all(windows, target_arch = "x86_64"))]
 const SOLOIST_ENDPOINT: &str = "the Soloist download host";
 /// Largest Soloist archive read, in bytes. Soloist 2.0 is 10 MB.
-#[cfg(all(windows, target_arch = "x86_64"))]
 const MAX_SOLOIST_ARCHIVE_BYTES: u64 = 64 * 1024 * 1024;
 /// Idle connections kept per host, enough for every request a thread runs at once.
 const MAX_IDLE_CONNECTIONS: usize = 8;
@@ -806,19 +800,22 @@ impl Client {
 
     /// Downloads the current Soloist release archive from Spotify.
     ///
+    /// # Arguments
+    ///
+    /// * `url` - where Spotify publishes the build for this system.
+    ///
     /// # Errors
     ///
     /// Fails when the request fails, the host refuses it or the archive is
     /// larger than blazify accepts.
-    #[cfg(all(windows, target_arch = "x86_64"))]
-    pub fn soloist_archive(&self) -> Result<Vec<u8>, WebError> {
+    pub fn soloist_archive(&self, url: &str) -> Result<Vec<u8>, WebError> {
         let transport = |source| WebError::Transport {
             endpoint: SOLOIST_ENDPOINT,
             source,
         };
         let response = self
             .agent
-            .get(SOLOIST_ARCHIVE_URL)
+            .get(url)
             .config()
             .timeout_global(Some(SOLOIST_DOWNLOAD_TIMEOUT))
             .build()

@@ -25,9 +25,17 @@ pub(crate) const ACCENT: u32 = 0xff_5c_22;
 pub(crate) const ON_ACCENT: u32 = 0x1a_0a_03;
 
 /// The typeface of headings.
+#[cfg(windows)]
 pub(crate) const FONT_DISPLAY: &str = "Segoe UI Variable Display";
 /// The typeface of everything else.
+#[cfg(windows)]
 pub(crate) const FONT_TEXT: &str = "Segoe UI Variable Text";
+/// The typeface of headings: the system's own, which GPUI resolves.
+#[cfg(not(windows))]
+pub(crate) const FONT_DISPLAY: &str = ".SystemUIFont";
+/// The typeface of everything else: the system's own, which GPUI resolves.
+#[cfg(not(windows))]
+pub(crate) const FONT_TEXT: &str = ".SystemUIFont";
 
 /// Width of the sidebar, in pixels.
 pub(crate) const SIDEBAR_WIDTH: f32 = 240.0;

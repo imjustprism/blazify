@@ -14,16 +14,26 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  LINUX_PACKAGES: >-
+    libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan-dev
+    libx11-dev libx11-xcb-dev libxcb1-dev libfontconfig-dev libfreetype-dev
 
 jobs:
   check:
-    name: Format, lint and test
-    runs-on: windows-latest
+    name: Lint and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install Linux build libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ${{ env.LINUX_PACKAGES }}
       - name: Install the pinned toolchain
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
