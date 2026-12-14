@@ -1,0 +1,23 @@
+[package]
+name = "blazify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blazify-engine.workspace = true
+blazify-model.workspace = true
+blazify-ui.workspace = true
+directories.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+win32job.workspace = true
+
+[build-dependencies]
+embed-resource.workspace = true

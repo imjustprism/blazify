@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Blazify player</title>
+<script>
+  const send = (message) => window.ipc.postMessage(JSON.stringify(message));
+  let deliverToken = null;
+  window.blazifyToken = (token) => {
+    if (deliverToken) {
+      deliverToken(token);
+      deliverToken = null;
+    }
+  };
+  window.onSpotifyWebPlaybackSDKReady = () => {
+    const player = new Spotify.Player({
+      name: "Blazify",
+      volume: 1,
+      getOAuthToken: (callback) => {
+        deliverToken = callback;
+        send({ kind: "token_wanted" });
+      },
+    });
+    window.blazifyPlayer = player;
+    player.addListener("ready", ({ device_id }) => send({ kind: "ready", device_id }));
+    player.addListener("not_ready", () => send({ kind: "not_ready" }));
+    for (const cause of [
+      "initialization_error",
+      "authentication_error",
+      "account_error",
+      "playback_error",
+    ]) {
+      player.addListener(cause, ({ message }) => send({ kind: "failed", cause, message }));
+    }
+    player.addListener("autoplay_failed", () =>
+      send({ kind: "failed", cause: "autoplay_failed", message: "" }),
+    );
+    player.connect();
+  };
+</script>
+<script src="https://sdk.scdn.co/spotify-player.js"></script>

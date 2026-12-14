@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Source of banner.png and social-preview.png. Render with a headless Chrome:
+     chrome --headless --hide-scrollbars --force-device-scale-factor=2
+            --window-size=1280,320 --screenshot=banner.png "banner.html"
+     chrome --headless --hide-scrollbars --window-size=1280,640
+            --screenshot=social-preview.png "banner.html?social" -->
+<html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:320px;overflow:hidden;background:#0f0e0d}
+html.social,html.social body{height:640px}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  color:#f4f1ee;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup img{height:58px}
+h1{font-size:64px;font-weight:600;letter-spacing:-1.5px;line-height:1}
+p{font:400 20px "Segoe UI Variable Text","Segoe UI",sans-serif;color:#9a928b;letter-spacing:.2px}
+</style></head><body>
+<div class="lockup"><img src="../logo.svg" alt=""><h1>blazify</h1></div>
+<p>A native desktop player for Spotify Premium</p>
+<script>if(location.search==='?social')document.documentElement.className='social'</script>
+</body></html>

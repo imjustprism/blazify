@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/imjustprism/blazify/security/advisories/new
+    about: Report security problems privately.
+  - name: Spotify Soloist documentation
+    url: https://developer.spotify.com/documentation/soloist
+    about: Questions about Soloist itself, its keys or its builds.

@@ -1,0 +1,16 @@
+[package]
+name = "blazify-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blazify-model.workspace = true
+blazify-engine.workspace = true
+blazify-sdk-host.workspace = true
+async-channel.workspace = true
+gpui.workspace = true
