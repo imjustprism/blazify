@@ -11,7 +11,7 @@ Thanks for helping. This file says what a change needs before it can merge.
 ## Setting up
 
 1. Install Rust through [rustup](https://rustup.rs). The toolchain version comes from `rust-toolchain.toml`.
-2. Install the Visual Studio C++ build tools.
+2. Install the build tools of your system, listed under [Requirements](README.md#requirements).
 3. Install `cargo-deny` once: `cargo install cargo-deny --locked`.
 4. Follow [Getting started](README.md#getting-started) to sign in with your own Spotify app.
 
