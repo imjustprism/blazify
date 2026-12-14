@@ -500,7 +500,7 @@ dependencies = [
 
 [[package]]
 name = "blazify"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blazify-engine",
  "blazify-model",
@@ -514,7 +514,7 @@ dependencies = [
 
 [[package]]
 name = "blazify-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-channel",
  "blazify-model",
@@ -526,11 +526,11 @@ dependencies = [
 
 [[package]]
 name = "blazify-model"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "blazify-sdk-host"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blazify-model",
  "raw-window-handle",
@@ -542,7 +542,7 @@ dependencies = [
 
 [[package]]
 name = "blazify-soloist"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-channel",
  "async-io",
@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "blazify-spotify-web"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "blazify-model",
@@ -575,7 +575,7 @@ dependencies = [
 
 [[package]]
 name = "blazify-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blazify-model",
  "rusqlite",
@@ -584,7 +584,7 @@ dependencies = [
 
 [[package]]
 name = "blazify-ui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-channel",
  "blazify-engine",
