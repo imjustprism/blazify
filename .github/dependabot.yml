@@ -7,7 +7,17 @@ updates:
     ignore:
       - dependency-name: gpui
       - dependency-name: gpui_platform
+    groups:
+      cargo:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "(deps)"
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "(ci)"
